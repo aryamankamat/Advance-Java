@@ -1,0 +1,60 @@
+import java.io.*;
+import java.lang.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.applet.*;
+
+public class appletThread7 extends Applet implements ActionListener, Runnable
+{
+	Thread t;
+	Button b1,b2;
+	Label l1,l2;
+
+	public void init()
+	{
+		t = new Thread(this);
+		b1 = new Button("Start");
+		b2 = new Button("Stop");
+	}
+	public void start()
+	{
+		add(b1);
+		add(b2);
+
+		setSize(500,500);
+		setVisible(true);
+
+		b1.addActionListener(this);
+		b2.addActionListener(this);
+	}
+	public void actionPerformed(ActionEvent ae)
+	{
+		Object ob = ae.getSource();
+
+		if(ob == b1)
+		{
+			t.start();
+		}
+		else if(ob == b2)
+		{
+			t.stop();
+		}
+	}
+	public void run()
+	{
+		try
+		{
+			while(true)
+			{
+				b1.setLabel("Indira");
+				t.sleep(500);
+				b1.setLabel("College");
+				t.sleep(500);
+			}
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+		}
+	}
+}
